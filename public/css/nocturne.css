@@ -466,3 +466,167 @@ html { scroll-behavior: smooth; }
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* ==========================================================================
+   Halaman "Profil" (/profile) — revamp "Stitch"
+   Komponen mandiri di atas Bootstrap 5.3; kelas .nocturne-* & .*-nocturne
+   hanya dipakai di halaman profil, diaktifkan lewat body.profile-revamp.
+   ========================================================================== */
+:root {
+  --nocturne-bg: #0f131c;
+  --nocturne-surface: #181c24;
+  --nocturne-surface-elevated: #1e232d;
+  --nocturne-border: rgba(255, 255, 255, 0.08);
+  --nocturne-accent: #6366f1;
+  --nocturne-accent-soft: #818cf8;
+  --nocturne-text-heading: #f1f5f9;
+  --nocturne-text-body: #cbd5e1;
+  --nocturne-text-muted: #94a3b8;
+}
+
+body.profile-revamp {
+  color: var(--nocturne-text-body);
+}
+body.profile-revamp h1,
+body.profile-revamp h2,
+body.profile-revamp h3,
+body.profile-revamp h4,
+body.profile-revamp h5,
+body.profile-revamp h6 {
+  color: var(--nocturne-text-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Kartu & permukaan ------------------------------------------------------ */
+.nocturne-card {
+  background-color: var(--nocturne-surface);
+  border: 1px solid var(--nocturne-border);
+  border-radius: 1rem;
+}
+.nocturne-subcard {
+  background-color: var(--nocturne-surface-elevated);
+  border: 1px solid var(--nocturne-border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.nocturne-subcard:hover {
+  border-color: rgba(129, 140, 248, 0.3);
+}
+.section-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nocturne-text-muted);
+}
+
+/* Badge ------------------------------------------------------------------ */
+.badge-nocturne {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--nocturne-surface-elevated);
+  border: 1px solid var(--nocturne-border);
+  color: var(--nocturne-text-body);
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.5rem;
+}
+.badge-accent-soft {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  color: var(--nocturne-accent-soft);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+}
+
+/* Tombol ----------------------------------------------------------------- */
+.btn-nocturne-primary {
+  background-color: var(--nocturne-accent);
+  border-color: var(--nocturne-accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.btn-nocturne-primary:hover {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+.btn-nocturne-outline {
+  background-color: var(--nocturne-surface-elevated);
+  border: 1px solid var(--nocturne-border);
+  color: var(--nocturne-text-heading);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+.btn-nocturne-outline:hover {
+  background-color: #262c38;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Timeline (garis kiri) -------------------------------------------------- */
+.timeline-list {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--nocturne-border);
+}
+.timeline-item {
+  position: relative;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.85rem;
+  top: 0.35rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background-color: var(--nocturne-bg);
+  border: 2px solid var(--nocturne-accent-soft);
+}
+
+/* Progress bahasa -------------------------------------------------------- */
+.nocturne-progress {
+  height: 0.4rem;
+  background-color: var(--nocturne-surface-elevated);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.nocturne-progress .progress-bar {
+  background: linear-gradient(90deg, var(--nocturne-accent), var(--nocturne-accent-soft));
+  border-radius: 9999px;
+}
+
+/* Bingkai portrait — foto berlatar putih ditaruh di panel terang supaya
+   menyatu (bukan blok putih di atas halaman gelap). ---------------------- */
+.profile-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--nocturne-border);
+  background: linear-gradient(170deg, #f4f5ff 0%, #e4e6ff 55%, #d2d5f7 100%);
+}
+.profile-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.profile-portrait-badge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(to top, rgba(15, 19, 28, 0.9), transparent);
+}

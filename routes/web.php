@@ -8,6 +8,7 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\ReactionController;
 use App\Http\Controllers\LinimasaController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SpecialNoteController;
 use App\Http\Controllers\TentangController;
 use App\Http\Controllers\YapController;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LinimasaController::class, 'index'])->name('linimasa.index');
 Route::get('/tentang', [TentangController::class, 'index'])->name('tentang.index');
+Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
 Route::get('/special-note', [SpecialNoteController::class, 'index'])->name('special-note.index');
 
 // Komentar publik (anonim / bernama) — client mengirim via AJAX.
