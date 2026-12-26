@@ -35,7 +35,7 @@
 
         {{-- Isi catatan (markdown) --}}
         <div class="font-editorial note-markdown text-secondary mb-4">
-            {!! \Illuminate\Support\Str::markdown($note->content, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}
+            {!! $note->content_html !!}
         </div>
 
         {{-- Lampiran gambar (opsional) --}}

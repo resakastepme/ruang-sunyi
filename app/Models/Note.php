@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\KeepBlankLines;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Note extends Model
 {
@@ -84,6 +86,18 @@ class Note extends Model
     | Accessors
     |--------------------------------------------------------------------------
     */
+    /** Isi catatan sebagai HTML (markdown); ganti baris & baris kosong tampil seperti saat ditulis. */
+    protected function contentHtml(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => Str::markdown((string) $this->content, [
+                'html_input'         => 'strip',
+                'allow_unsafe_links' => false,
+                'renderer'           => ['soft_break' => "<br />\n"],
+            ], [new KeepBlankLines]),
+        );
+    }
+
     protected function imageUrl(): Attribute
     {
         return Attribute::make(

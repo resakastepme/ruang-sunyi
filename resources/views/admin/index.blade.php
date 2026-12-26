@@ -4,6 +4,7 @@
 
 @push('styles')
 <style>
+    .note-content { line-height: 1.8; } /* sama dengan .composer-textarea */
     .note-content p:last-child { margin-bottom: 0; }
     .note-content :is(h1, h2, h3, h4) { font-size: 1.15rem; font-weight: 600; }
     .note-content pre { background: #0f131c; border: 1px solid #262a33; border-radius: 8px; padding: 0.75rem; overflow: auto; }
@@ -172,7 +173,7 @@
                             </div>
 
                             <div class="font-editorial fs-5 note-content leading-relaxed mb-3 {{ $note->status === 'draft' ? 'text-secondary' : 'text-light' }}">
-                                {!! \Illuminate\Support\Str::markdown($note->content, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}
+                                {!! $note->content_html !!}
                             </div>
 
                             @if ($note->image_url)
