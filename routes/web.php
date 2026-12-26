@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\NoteController;
+use App\Http\Controllers\Admin\VisitorController;
 use App\Http\Controllers\Admin\YouTubeController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LegalController;
@@ -12,12 +13,20 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SpecialNoteController;
 use App\Http\Controllers\TentangController;
 use App\Http\Controllers\YapController;
+use App\Http\Middleware\RecordVisitor;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [LinimasaController::class, 'index'])->name('linimasa.index');
-Route::get('/tentang', [TentangController::class, 'index'])->name('tentang.index');
-Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
-Route::get('/special-note', [SpecialNoteController::class, 'index'])->name('special-note.index');
+// Halaman depan — setiap kunjungan dicatat (tampil di menu Visitor pada admin).
+Route::middleware(RecordVisitor::class)->group(function () {
+    Route::get('/', [LinimasaController::class, 'index'])->name('linimasa.index');
+    Route::get('/tentang', [TentangController::class, 'index'])->name('tentang.index');
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::get('/special-note', [SpecialNoteController::class, 'index'])->name('special-note.index');
+
+    // Halaman legal (dibutuhkan juga untuk audit YouTube API).
+    Route::get('/privacy', [LegalController::class, 'privacy'])->name('privacy.index');
+    Route::get('/tos', [LegalController::class, 'tos'])->name('tos.index');
+});
 
 // Komentar publik (anonim / bernama) — client mengirim via AJAX.
 Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
@@ -27,10 +36,6 @@ Route::post('/yap', [YapController::class, 'store'])->name('yap.store');
 
 // Reaksi (love / coffee) publik (AJAX).
 Route::post('/reactions', [ReactionController::class, 'store'])->name('reactions.store');
-
-// Halaman legal (dibutuhkan juga untuk audit YouTube API).
-Route::get('/privacy', [LegalController::class, 'privacy'])->name('privacy.index');
-Route::get('/tos', [LegalController::class, 'tos'])->name('tos.index');
 
 /*
 |--------------------------------------------------------------------------
@@ -59,6 +64,9 @@ Route::prefix('admin-ca9ef168e63c4863')->name('admin.')->group(function () {
         // Yap to me (kelola pesan masuk)
         Route::patch('/yaps/{yap}/read', [YapController::class, 'markRead'])->name('yaps.read');
         Route::delete('/yaps/{yap}', [YapController::class, 'destroy'])->name('yaps.destroy');
+
+        // Visitor (log kunjungan halaman depan)
+        Route::get('/visitors', [VisitorController::class, 'index'])->name('visitors.index');
 
         // YouTube (OAuth + upload)
         Route::get('/youtube/connect', [YouTubeController::class, 'connect'])->name('youtube.connect');

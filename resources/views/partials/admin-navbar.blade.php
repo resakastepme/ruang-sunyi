@@ -1,3 +1,7 @@
+@php
+    $onVisitors = request()->routeIs('admin.visitors.index');
+@endphp
+
 <header class="navbar navbar-expand-lg sticky-top navbar-glass py-2 px-3 px-md-4">
     <div class="container-fluid px-0">
         {{-- Brand & Badge --}}
@@ -13,6 +17,14 @@
 
         {{-- Right side controls --}}
         <div class="d-flex align-items-center gap-2 gap-md-3 ms-auto">
+            {{-- Log kunjungan halaman depan --}}
+            <a class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1.5 px-3 py-1.5 {{ $onVisitors ? 'active' : '' }}"
+               @if ($onVisitors) aria-current="page" @endif
+               href="{{ route('admin.visitors.index') }}" title="Visitor">
+                <i class="bi bi-people"></i>
+                <span class="d-none d-sm-inline">Visitor</span>
+            </a>
+
             {{-- Quick Action Link to Public Timeline --}}
             <a class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1.5 px-3 py-1.5" href="{{ route('linimasa.index') }}" target="_blank" rel="noopener" title="Lihat Web Publik">
                 <i class="bi bi-eye"></i>

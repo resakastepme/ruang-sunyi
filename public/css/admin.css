@@ -147,6 +147,24 @@ body {
   color: #fff;
 }
 
+/* Pagination (daftar catatan & visitor) */
+.pagination {
+  --bs-pagination-bg: #181c24;
+  --bs-pagination-border-color: #262a33;
+  --bs-pagination-color: #dfe2ee;
+  --bs-pagination-hover-bg: #262a33;
+  --bs-pagination-hover-border-color: #2b303d;
+  --bs-pagination-hover-color: #fff;
+  --bs-pagination-focus-bg: #262a33;
+  --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(128, 131, 255, 0.25);
+  --bs-pagination-active-bg: #8083ff;
+  --bs-pagination-active-border-color: #8083ff;
+  --bs-pagination-active-color: #10122e;
+  --bs-pagination-disabled-bg: #14171f;
+  --bs-pagination-disabled-border-color: #262a33;
+  --bs-pagination-disabled-color: #5a5f70;
+}
+
 footer {
   border-top: 1px solid #262a33;
   background-color: #0b0e14;
