@@ -129,6 +129,14 @@
         </div>
 
         <div id="recUploadStatus" class="small mt-2 d-none"></div>
+        {{-- Muncul saat izin YouTube mati. Tab baru, supaya rekaman di halaman ini tidak hilang. --}}
+        <div id="recReconnect" class="mt-2 d-none">
+            <a href="{{ route('admin.youtube.connect') }}" target="_blank" rel="noopener"
+               class="btn btn-outline-info btn-sm py-0 px-2" style="font-size: 0.72rem;">
+                <i class="bi bi-box-arrow-up-right me-1"></i>Reconnect YouTube
+            </a>
+            <span class="text-secondary font-mono ms-1" style="font-size: 0.7rem;">opens in a new tab — your clip stays here</span>
+        </div>
         <div class="form-text text-secondary font-mono mt-2" style="font-size: 0.72rem;">
             <i class="bi bi-info-circle me-1"></i>@if ($youtubeConnected ?? false)Record or pick a video, then <strong>Upload to YouTube</strong> — it uploads as <strong>unlisted</strong> and fills the link above automatically.@else Connect YouTube above to auto-upload. For now you can record &amp; download, then upload manually and paste the link.@endif
         </div>

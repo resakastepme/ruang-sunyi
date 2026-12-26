@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\YouTubeNotConnectedException;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -99,7 +100,7 @@ class YouTubeService
     {
         $refresh = $this->owner()?->youtube_refresh_token;
         if (blank($refresh)) {
-            throw new RuntimeException('YouTube is not connected.');
+            throw new YouTubeNotConnectedException('YouTube is not connected yet.');
         }
 
         $res = Http::asForm()->post(self::TOKEN_URL, [
@@ -108,6 +109,17 @@ class YouTubeService
             'refresh_token' => $refresh,
             'grant_type'    => 'refresh_token',
         ]);
+
+        // invalid_grant = refresh token sudah mati di sisi Google: dicabut, atau kedaluwarsa
+        // (app OAuth berstatus "Testing" hanya memberi token 7 hari). Hapus token-nya supaya
+        // status "connected" tidak palsu dan tombol Connect muncul lagi.
+        if ($res->json('error') === 'invalid_grant') {
+            $this->disconnect();
+
+            throw new YouTubeNotConnectedException(
+                'YouTube access has expired or was revoked. Reconnect YouTube, then upload again.'
+            );
+        }
 
         if ($res->failed()) {
             throw new RuntimeException('Could not refresh access token: ' . $res->body());

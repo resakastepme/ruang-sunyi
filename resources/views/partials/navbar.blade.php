@@ -29,11 +29,14 @@
                        @if ($onLinimasa) aria-current="page" @endif
                        href="{{ route('linimasa.index') }}">Public Home</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link rounded-pill px-3 py-1 {{ $onProfile ? 'active fw-medium text-light bg-secondary bg-opacity-25' : 'text-secondary' }}"
-                       @if ($onProfile) aria-current="page" @endif
-                       href="{{ route('profile.index') }}">Profil</a>
-                </li>
+                {{-- Tombol "Profil" hanya tampil saat berada di halaman /profile. --}}
+                @if ($onProfile)
+                    <li class="nav-item">
+                        <a class="nav-link rounded-pill px-3 py-1 active fw-medium text-light bg-secondary bg-opacity-25"
+                           aria-current="page"
+                           href="{{ route('profile.index') }}">Profil</a>
+                    </li>
+                @endif
                 {{-- <li class="nav-item">
                     <a class="nav-link rounded-pill px-3 py-1 {{ $onTentang ? 'active fw-medium text-light bg-secondary bg-opacity-25' : 'text-secondary' }}"
                        @if ($onTentang) aria-current="page" @endif

@@ -26,6 +26,7 @@
     var fileInput     = document.getElementById('recFile');
     var uploadFileBtn = document.getElementById('recUploadFile');
     var uploadStatus  = document.getElementById('recUploadStatus');
+    var reconnectBox  = document.getElementById('recReconnect');
 
     var connected  = root.getAttribute('data-connected') === '1';
     var sessionUrl = root.getAttribute('data-session-url');
@@ -186,6 +187,17 @@
         if (uploadFileBtn) { uploadFileBtn.disabled = busy; }
     }
 
+    function showReconnect(show) {
+        if (reconnectBox) { reconnectBox.classList.toggle('d-none', !show); }
+    }
+
+    // Bawa status HTTP pada error (409 = YouTube perlu disambungkan lagi).
+    function httpError(res, data, fallback) {
+        var e = new Error(data.message || fallback);
+        e.status = res.status;
+        return e;
+    }
+
     async function postJson(url, payload) {
         var res = await fetch(url, {
             method: 'POST',
@@ -194,7 +206,7 @@
         });
         var data = {};
         try { data = await res.json(); } catch (e) { data = {}; }
-        if (!res.ok) { throw new Error(data.message || 'Request failed.'); }
+        if (!res.ok) { throw httpError(res, data, 'Request failed.'); }
         return data;
     }
 
@@ -204,6 +216,7 @@
         if (!connected) { setStatus('Connect YouTube first (button above).', 'error'); return; }
 
         setBusy(true);
+        showReconnect(false);
         setStatus('Preparing upload…', 'info');
 
         try {
@@ -233,7 +246,7 @@
                 });
                 var data = {};
                 try { data = await res.json(); } catch (e) { data = {}; }
-                if (!res.ok) { throw new Error(data.message || 'Upload failed.'); }
+                if (!res.ok) { throw httpError(res, data, 'Upload failed.'); }
 
                 setStatus('Uploading… ' + Math.round((end / file.size) * 100) + '%', 'info');
 
@@ -248,6 +261,7 @@
             setStatus('Uploaded as unlisted. Link filled above — now Publish/Save the note.', 'ok');
         } catch (e) {
             setStatus(e.message || 'Upload failed.', 'error');
+            showReconnect(e.status === 409);
         } finally {
             setBusy(false);
         }
