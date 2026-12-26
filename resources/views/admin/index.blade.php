@@ -4,22 +4,6 @@
 
 @push('styles')
 <style>
-    .pagination {
-        --bs-pagination-bg: #181c24;
-        --bs-pagination-border-color: #262a33;
-        --bs-pagination-color: #dfe2ee;
-        --bs-pagination-hover-bg: #262a33;
-        --bs-pagination-hover-border-color: #2b303d;
-        --bs-pagination-hover-color: #fff;
-        --bs-pagination-focus-bg: #262a33;
-        --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(128, 131, 255, 0.25);
-        --bs-pagination-active-bg: #8083ff;
-        --bs-pagination-active-border-color: #8083ff;
-        --bs-pagination-active-color: #10122e;
-        --bs-pagination-disabled-bg: #14171f;
-        --bs-pagination-disabled-border-color: #262a33;
-        --bs-pagination-disabled-color: #5a5f70;
-    }
     .note-content p:last-child { margin-bottom: 0; }
     .note-content :is(h1, h2, h3, h4) { font-size: 1.15rem; font-weight: 600; }
     .note-content pre { background: #0f131c; border: 1px solid #262a33; border-radius: 8px; padding: 0.75rem; overflow: auto; }
