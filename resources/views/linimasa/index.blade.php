@@ -189,4 +189,6 @@
         </div>
     </div>
 </div>
+
+@include('linimasa._hello-popup')
 @endsection
