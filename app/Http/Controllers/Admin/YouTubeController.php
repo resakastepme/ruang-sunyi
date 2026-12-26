@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exceptions\YouTubeNotConnectedException;
 use App\Http\Controllers\Controller;
 use App\Services\YouTubeService;
 use Illuminate\Http\JsonResponse;
@@ -78,6 +79,8 @@ class YouTubeController extends Controller
                 $data['mimeType'],
                 'unlisted',
             );
+        } catch (YouTubeNotConnectedException $e) {
+            return response()->json(['message' => $e->getMessage()], 409);
         } catch (\Throwable $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
@@ -141,6 +144,8 @@ class YouTubeController extends Controller
                 'Uploaded from Nocturne Notes.',
                 'unlisted',
             );
+        } catch (YouTubeNotConnectedException $e) {
+            return response()->json(['message' => $e->getMessage()], 409);
         } catch (\Throwable $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
